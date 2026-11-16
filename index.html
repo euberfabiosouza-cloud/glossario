@@ -586,6 +586,20 @@
     return m ? m[1] : null;
   }
 
+  function extrairInicio(url) {
+    const match = url.match(/[?&](?:t|start)=([^&#]+)/);
+    if (!match) return null;
+    const t = match[1];
+    // Se já for apenas segundos numéricos (ex: start=20)
+    if (/^\d+$/.test(t)) return parseInt(t, 10);
+    // Converte formato composto (ex: 1h2m30s) para segundos absolutos
+    let s = 0;
+    t.replace(/(\d+)(h|m|s)/g, (_, val, un) => {
+      s += parseInt(val, 10) * { h: 3600, m: 60, s: 1 }[un];
+    });
+    return s || null;
+  }
+
   const ehUrl = s => /^https?:\/\//i.test(s || "");
   const normalizar = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const slug = s => normalizar(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -700,15 +714,22 @@
       const id = idYoutube(valor);
       const ehArquivo = /\.(mp4|webm|mov)(\?|$)/i.test(valor);
       if (id) {
-        // Em repetição e começando sozinho e sem som (o navegador só permite autoplay com o vídeo mudo).
-        // Com "reduzir movimento" ativo, fica parado até a pessoa apertar play.
         const auto = reduzMovimento ? 0 : 1;
-        const params = new URLSearchParams({
+        
+        // Objeto de configuração base isolado para permitir injeções dinâmicas
+        const configParams = {
           autoplay: auto, mute: 1, loop: auto, playlist: id,
           controls: 1, disablekb: 1, fs: 0, rel: 0,
           iv_load_policy: 3, playsinline: 1, modestbranding: 1,
           enablejsapi: 1
-        });
+        };
+
+        // Captura e injeta o tempo de início, se existir na URL
+        const inicio = extrairInicio(valor);
+        if (inicio) configParams.start = inicio;
+
+        const params = new URLSearchParams(configParams);
+        
         const iframe = document.createElement("iframe");
         iframe.src = `https://www.youtube.com/embed/${id}?${params}`;
         iframe.title = titulo + sufixo;
@@ -917,7 +938,7 @@
     itens = linhas
       .slice(1) // pula o cabeçalho
       .map(l => ({
-        termo:      pegar(l, "termo"),     // A: TERMO
+        termo:      pegar(l, "termo"),      // A: TERMO
         midia1:     pegar(l, "midia1"),    // B: LINK-EQUIVALÊNCIA-1
         midia2:     pegar(l, "midia2"),    // C: LINK-EQUIVALÊNCIA-2
         definicao:  pegar(l, "definicao"), // D: DEFINIÇÃO
