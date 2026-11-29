@@ -88,7 +88,7 @@
   }
   header p { margin: 0; color: var(--suave); }
 
-  /* Botões em forma de pílula (tema, favorito) */
+  /* Botão em forma de pílula (tema) */
   .pilula {
     flex: none;
     display: inline-flex;
@@ -106,10 +106,7 @@
   }
   .pilula:hover { border-color: var(--destaque); color: var(--destaque); }
   .pilula:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
-  .pilula[hidden] { display: none; }
   .pilula svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .pilula[aria-pressed="true"].favorito { color: var(--destaque); border-color: var(--destaque); background: var(--destaque-claro); }
-  .pilula[aria-pressed="true"].favorito svg { fill: currentColor; }
 
   main {
     max-width: 1200px;
@@ -150,7 +147,7 @@
     flex-wrap: wrap;
     gap: .4rem;
     margin-top: .7rem;
-    max-height: 7.5rem;
+    max-height: min(16rem, 38vh); /* mais espaço para as categorias (antes: 7.5rem) */
     overflow-y: auto;
   }
   .filtros:empty { display: none; }
@@ -234,7 +231,6 @@
   }
   .aviso { padding: 1rem; color: var(--suave); }
   .var { color: var(--suave); font-weight: 400; }
-  .estrela { color: var(--destaque); margin-left: .35rem; font-size: .9em; }
 
   /* Esqueleto de carregamento */
   .esq {
@@ -413,10 +409,6 @@
   <section class="palco" aria-live="polite">
     <div class="cabecalho-termo">
       <h2 id="titulo">Nenhum termo selecionado</h2>
-      <button class="pilula favorito" id="favorito" type="button" aria-pressed="false" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.1 8.6 22 9.3 16.8 14 18.2 21 12 17.5 5.8 21 7.2 14 2 9.3 8.9 8.6"/></svg>
-        <span id="rotulo-favorito">Favoritar</span>
-      </button>
       <div class="etiquetas" id="etiquetas"></div>
     </div>
 
@@ -468,13 +460,10 @@
   const elLimpar = document.getElementById("limpar");
   const elStatus = document.getElementById("status");
   const elEtiquetas = document.getElementById("etiquetas");
-  const elFavorito = document.getElementById("favorito");
   const elVelocidade = document.getElementById("velocidade");
 
-  const FAV = "__favoritos__"; // valor especial do filtro de favoritos
   let itens = [];
   let categoriaAtiva = ""; // vazio = todas
-  let slugAtual = "";
 
   // ====== ARMAZENAMENTO (protegido: pode estar bloqueado no navegador) ======
   const guardar = (chave, valor) => { try { localStorage.setItem(chave, valor); } catch (e) {} };
@@ -507,25 +496,6 @@
   // Sem escolha salva, acompanha o sistema
   mqEscuro.addEventListener("change", atualizarBotaoTema);
   atualizarBotaoTema();
-
-  // ====== FAVORITOS ======
-  let favoritos = new Set();
-  try { favoritos = new Set(JSON.parse(recuperar("acervo-favoritos") || "[]")); } catch (e) {}
-  const salvarFavoritos = () => guardar("acervo-favoritos", JSON.stringify([...favoritos]));
-
-  function atualizarBotaoFavorito() {
-    const eh = favoritos.has(slugAtual);
-    elFavorito.setAttribute("aria-pressed", eh);
-    document.getElementById("rotulo-favorito").textContent = eh ? "Favorito" : "Favoritar";
-  }
-  elFavorito.addEventListener("click", () => {
-    if (!slugAtual) return;
-    if (favoritos.has(slugAtual)) favoritos.delete(slugAtual);
-    else favoritos.add(slugAtual);
-    salvarFavoritos();
-    atualizarBotaoFavorito();
-    desenharLista();
-  });
 
   // ====== VELOCIDADE ======
   let velocidade = parseFloat(recuperar("acervo-velocidade"));
@@ -606,9 +576,7 @@
   const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   // ====== LISTA E FILTROS ======
-  const passaCategoria = i =>
-    !categoriaAtiva ||
-    (categoriaAtiva === FAV ? favoritos.has(i.slug) : i.categorias.includes(categoriaAtiva));
+  const passaCategoria = i => !categoriaAtiva || i.categorias.includes(categoriaAtiva);
 
   // Termos que passam na busca e no filtro ativo
   function filtrar() {
@@ -623,11 +591,10 @@
     const contagem = new Map();
     for (const i of itens) for (const c of i.categorias) if (!contagem.has(c)) contagem.set(c, 0);
     for (const i of base) for (const c of i.categorias) contagem.set(c, contagem.get(c) + 1);
-    const nFav = base.filter(i => favoritos.has(i.slug)).length;
 
     const cats = [...contagem.keys()].sort((a, b) => a.localeCompare(b, "pt-BR"));
     elFiltros.replaceChildren();
-    if (!cats.length && !favoritos.size) return;
+    if (!cats.length) return;
 
     const criar = (rotulo, valor, n) => {
       const b = document.createElement("button");
@@ -643,7 +610,6 @@
       return b;
     };
     elFiltros.append(criar("Todas", "", base.length));
-    if (favoritos.size || categoriaAtiva === FAV) elFiltros.append(criar("★ Favoritos", FAV, nFav));
     for (const c of cats) elFiltros.append(criar(c, c, contagem.get(c)));
   }
 
@@ -663,8 +629,7 @@
     if (!visiveis.length) {
       let msg = "Nenhum termo encontrado";
       if (filtro) msg += ` para “${esc(filtro)}”`;
-      if (categoriaAtiva === FAV) msg += " entre os favoritos";
-      else if (categoriaAtiva) msg += ` na categoria ${esc(categoriaAtiva)}`;
+      if (categoriaAtiva) msg += ` na categoria ${esc(categoriaAtiva)}`;
       elLista.innerHTML = `<p class="aviso">${msg}.</p>`;
       return;
     }
@@ -674,9 +639,7 @@
       if (letra !== letraAtual) { html += `<div class="letra">${letra}</div>`; letraAtual = letra; }
       const atual = location.hash.slice(1) === item.slug;
       const extra = item.variacao > 1 ? ` <span class="var">(${item.variacao})</span>` : "";
-      const estrela = favoritos.has(item.slug)
-        ? ` <span class="estrela" aria-hidden="true">★</span><span class="sr-only"> (favorito)</span>` : "";
-      html += `<button class="termo" data-slug="${item.slug}" aria-current="${atual}">${esc(item.termo)}${extra}${estrela}</button>`;
+      html += `<button class="termo" data-slug="${item.slug}" aria-current="${atual}">${esc(item.termo)}${extra}</button>`;
     }
     elLista.innerHTML = html;
     elLista.scrollTop = rolagem;
@@ -715,7 +678,7 @@
       const ehArquivo = /\.(mp4|webm|mov)(\?|$)/i.test(valor);
       if (id) {
         const auto = reduzMovimento ? 0 : 1;
-        
+
         // Objeto de configuração base isolado para permitir injeções dinâmicas
         const configParams = {
           autoplay: auto, mute: 1, loop: 0, playlist: id,
@@ -729,7 +692,7 @@
         if (inicio) configParams.start = inicio;
 
         const params = new URLSearchParams(configParams);
-        
+
         const iframe = document.createElement("iframe");
         iframe.src = `https://www.youtube.com/embed/${id}?${params}`;
         iframe.title = titulo + sufixo;
@@ -797,13 +760,9 @@
   function mostrar(slugTermo) {
     const item = itens.find(i => i.slug === slugTermo);
     if (!item) return;
-    slugAtual = item.slug;
 
     document.getElementById("titulo").textContent =
       item.termo + (item.variacao > 1 ? ` (${item.variacao})` : "");
-
-    elFavorito.hidden = false;
-    atualizarBotaoFavorito();
 
     // Etiquetas (coluna G): uma por categoria; clicar filtra a lista por ela
     elEtiquetas.replaceChildren(...item.categorias.map(c => {
@@ -957,7 +916,7 @@
       item.slug = item.variacao > 1 ? `${base}-${item.variacao}` : base;
     }
     // Se a categoria escolhida deixou de existir na planilha, volta para "Todas"
-    if (categoriaAtiva && categoriaAtiva !== FAV && !itens.some(i => i.categorias.includes(categoriaAtiva))) {
+    if (categoriaAtiva && !itens.some(i => i.categorias.includes(categoriaAtiva))) {
       categoriaAtiva = "";
     }
     desenharLista();
