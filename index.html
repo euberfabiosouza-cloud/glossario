@@ -23,36 +23,67 @@
      ========================================================= */
   :root {
     --tinta: #1B2430;
-    --fundo: #F4F6F9;
+    --fundo: #F3F5FB;
     --papel: #FFFFFF;
-    --linha: #DCE2EA;
+    --linha: #E2E6F0;
     --suave: #5B6675;
-    --destaque: #0E6E6D;
-    --destaque-claro: #E3F1F0;
+    --destaque: #0E7C7B;
+    --destaque-claro: #E0F3F1;
+    --acento: #6D4AFF;
+    --acento-claro: #EEE9FF;
+    --grad: linear-gradient(135deg, #0E7C7B 0%, #2F6FDB 55%, #7B4DFF 100%);
+    --sombra: 0 1px 2px rgba(20,30,60,.06), 0 10px 30px rgba(20,30,60,.08);
+    /* Luminosidade das cores de categoria (o matiz vem de --h) */
+    --c-bg-l: 92%;
+    --c-fg-l: 30%;
+    --c-forte-l: 38%;
+    --c-suave-l: 97%;
+    --c-borda-l: 88%;
+    --c-sobre: #FFFFFF;
     color-scheme: light;
   }
   /* Escuro automático (sistema), a menos que a pessoa tenha escolhido o claro */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --tinta: #E6EBF1;
-      --fundo: #12171E;
-      --papel: #1A212B;
-      --linha: #2C3643;
+      --fundo: #0F141B;
+      --papel: #18202A;
+      --linha: #2A3441;
       --suave: #9AA6B4;
-      --destaque: #5CC2BF;
-      --destaque-claro: #173332;
+      --destaque: #5CC8C4;
+      --destaque-claro: #15302F;
+      --acento: #A28BFF;
+      --acento-claro: #261F45;
+      --grad: linear-gradient(135deg, #0B4F4E 0%, #1E3F80 55%, #45308F 100%);
+      --sombra: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+      --c-bg-l: 22%;
+      --c-fg-l: 80%;
+      --c-forte-l: 62%;
+      --c-suave-l: 15%;
+      --c-borda-l: 26%;
+      --c-sobre: #0F141B;
       color-scheme: dark;
     }
   }
   /* Escuro escolhido no botão */
   :root[data-theme="dark"] {
     --tinta: #E6EBF1;
-    --fundo: #12171E;
-    --papel: #1A212B;
-    --linha: #2C3643;
+    --fundo: #0F141B;
+    --papel: #18202A;
+    --linha: #2A3441;
     --suave: #9AA6B4;
-    --destaque: #5CC2BF;
-    --destaque-claro: #173332;
+    --destaque: #5CC8C4;
+    --destaque-claro: #15302F;
+    --acento: #A28BFF;
+    --acento-claro: #261F45;
+    --grad: linear-gradient(135deg, #0B4F4E 0%, #1E3F80 55%, #45308F 100%);
+    --sombra: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+    --c-bg-l: 22%;
+    --c-fg-l: 80%;
+    --c-forte-l: 62%;
+    --c-suave-l: 15%;
+    --c-borda-l: 26%;
+    --c-sobre: #0F141B;
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
@@ -69,24 +100,52 @@
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
-  header {
-    padding: 2.5rem 1.5rem 1.5rem;
+  /* Ícones (traço, herdam a cor do texto) */
+  .ico {
+    width: 1.1em; height: 1.1em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ico.mini { width: .9em; height: .9em; }
+
+  /* ====== Cabeçalho em degradê ====== */
+  .topo {
+    background: var(--grad);
+    color: #fff;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .topo-in {
     max-width: 1200px;
     margin: 0 auto;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 1rem;
   }
+  .marca { display: flex; align-items: center; gap: 1rem; }
+  .logo {
+    flex: none;
+    width: 3.4rem; height: 3.4rem;
+    border-radius: 16px;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.35);
+    backdrop-filter: blur(6px);
+  }
+  .logo .ico { width: 1.9rem; height: 1.9rem; }
   h1 {
     font-family: "Literata", Georgia, serif;
     font-weight: 700;
-    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-size: clamp(1.9rem, 5vw, 3rem);
     line-height: 1.05;
-    margin: 0 0 .4rem;
+    margin: 0 0 .3rem;
     letter-spacing: -.01em;
   }
-  header p { margin: 0; color: var(--suave); }
+  .topo p { margin: 0; opacity: .92; }
 
   /* Botão em forma de pílula (tema) */
   .pilula {
@@ -97,137 +156,215 @@
     font: inherit;
     font-size: .95rem;
     font-weight: 700;
-    color: var(--tinta);
-    background: var(--papel);
-    border: 1px solid var(--linha);
+    color: #fff;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.4);
     border-radius: 999px;
-    padding: .45rem .9rem;
+    padding: .5rem 1rem;
     cursor: pointer;
+    backdrop-filter: blur(6px);
   }
-  .pilula:hover { border-color: var(--destaque); color: var(--destaque); }
-  .pilula:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+  .pilula:hover { background: rgba(255,255,255,.28); }
+  .pilula:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .pilula svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   main {
     max-width: 1200px;
-    margin: 0 auto;
+    margin: -3rem auto 0;
     padding: 0 1.5rem 3rem;
     display: grid;
-    grid-template-columns: minmax(260px, 340px) 1fr;
-    gap: 2rem;
+    grid-template-columns: minmax(270px, 350px) 1fr;
+    gap: 1.6rem;
     align-items: start;
   }
 
-  /* Lista de termos */
+  /* ====== Lista de termos ====== */
   .lista {
     background: var(--papel);
     border: 1px solid var(--linha);
-    border-radius: 10px;
+    border-radius: 18px;
     overflow: hidden;
+    box-shadow: var(--sombra);
   }
   .busca {
-    padding: .9rem;
+    padding: 1rem;
     border-bottom: 1px solid var(--linha);
     background: var(--papel);
+  }
+  .campo-busca { position: relative; }
+  .campo-busca .lupa {
+    position: absolute;
+    left: .85rem; top: 50%;
+    transform: translateY(-50%);
+    color: var(--suave);
+    pointer-events: none;
   }
   .busca input {
     width: 100%;
     font: inherit;
-    padding: .6rem .8rem;
+    padding: .65rem 2.7rem .65rem 2.6rem;
     border: 1px solid var(--linha);
-    border-radius: 6px;
+    border-radius: 12px;
     background: var(--fundo);
     color: var(--tinta);
+    transition: border-color .15s, box-shadow .15s;
   }
-  .busca input:focus { outline: 2px solid var(--destaque); outline-offset: 1px; }
+  .busca input:focus {
+    outline: none;
+    border-color: var(--acento);
+    box-shadow: 0 0 0 3px var(--acento-claro);
+  }
+  .busca input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+  /* Botão de limpar pesquisa (×) */
+  .limpar-busca {
+    position: absolute;
+    right: .45rem; top: 50%;
+    transform: translateY(-50%);
+    width: 1.9rem; height: 1.9rem;
+    border: 0;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--linha);
+    color: var(--tinta);
+    cursor: pointer;
+  }
+  .limpar-busca[hidden] { display: none; }
+  .limpar-busca:hover { background: var(--acento); color: #fff; }
+  .limpar-busca:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 
   /* Filtro por categoria */
   .filtros {
     display: flex;
     flex-wrap: wrap;
     gap: .4rem;
-    margin-top: .7rem;
-    max-height: min(16rem, 38vh); /* mais espaço para as categorias (antes: 7.5rem) */
+    margin-top: .8rem;
+    max-height: min(16rem, 38vh);
     overflow-y: auto;
   }
   .filtros:empty { display: none; }
+
+  /* Chip colorido: o matiz vem de --h */
   .chip {
+    --h: 255;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
     font: inherit;
     font-size: .88rem;
     line-height: 1.4;
-    padding: .2rem .7rem;
+    padding: .25rem .75rem;
     border-radius: 999px;
-    border: 1px solid var(--linha);
-    background: var(--papel);
-    color: var(--tinta);
+    border: 1px solid transparent;
+    background: hsl(var(--h) 70% var(--c-bg-l));
+    color: hsl(var(--h) 55% var(--c-fg-l));
     cursor: pointer;
+    transition: transform .1s, border-color .15s;
   }
-  .chip:hover { border-color: var(--destaque); }
-  .chip:focus-visible { outline: 2px solid var(--destaque); outline-offset: 1px; }
+  .chip:hover { border-color: hsl(var(--h) 55% var(--c-forte-l)); }
+  .chip:active { transform: scale(.97); }
+  .chip:focus-visible { outline: 2px solid hsl(var(--h) 55% var(--c-forte-l)); outline-offset: 1px; }
   .chip[aria-pressed="true"] {
-    background: var(--destaque);
-    border-color: var(--destaque);
-    color: var(--papel);
+    background: hsl(var(--h) 60% var(--c-forte-l));
+    border-color: hsl(var(--h) 60% var(--c-forte-l));
+    color: var(--c-sobre);
     font-weight: 700;
   }
-  .chip .n { opacity: .7; font-weight: 400; }
+  .chip .n {
+    font-size: .78rem;
+    font-weight: 700;
+    padding: 0 .4rem;
+    border-radius: 999px;
+    background: rgba(127,127,127,.18);
+  }
   .resumo {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: .5rem;
-    margin-top: .7rem;
+    margin-top: .8rem;
     font-size: .9rem;
     color: var(--suave);
   }
+  #contagem { display: inline-flex; align-items: center; gap: .4rem; }
   .limpar {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
     font: inherit;
-    font-size: .9rem;
-    color: var(--destaque);
-    background: none;
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--acento);
+    background: var(--acento-claro);
     border: 0;
-    padding: 0;
+    border-radius: 999px;
+    padding: .2rem .7rem;
     cursor: pointer;
-    text-decoration: underline;
   }
   .limpar[hidden] { display: none; }
-  .limpar:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+  .limpar:hover { background: var(--acento); color: #fff; }
+  .limpar:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
   .status {
-    margin: .6rem 0 0;
-    padding: .4rem .7rem;
+    display: flex;
+    gap: .5rem;
+    align-items: flex-start;
+    margin: .7rem 0 0;
+    padding: .5rem .75rem;
     font-size: .88rem;
     color: var(--tinta);
-    background: var(--destaque-claro);
-    border-radius: 6px;
+    background: hsl(30 90% var(--c-bg-l));
+    border-radius: 10px;
   }
+  .status .ico { margin-top: .15rem; color: hsl(25 80% var(--c-forte-l)); }
   .status[hidden] { display: none; }
 
-  #termos { max-height: 62vh; overflow-y: auto; }
+  #termos { max-height: 62vh; overflow-y: auto; padding-bottom: .5rem; }
   .letra {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--papel);
+    padding: .7rem 1rem .3rem;
+  }
+  .letra span {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.9rem; height: 1.9rem;
+    border-radius: 9px;
+    background: var(--grad);
+    color: #fff;
     font-family: "Literata", Georgia, serif;
     font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--destaque);
-    padding: .8rem 1rem .2rem;
+    font-size: 1rem;
   }
   .termo {
-    display: block;
-    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+    width: calc(100% - 1rem);
+    margin: 0 .5rem;
     text-align: left;
     font: inherit;
     color: inherit;
     background: none;
     border: 0;
-    padding: .5rem 1rem;
+    border-radius: 10px;
+    padding: .5rem .75rem;
     cursor: pointer;
   }
   .termo:hover { background: var(--fundo); }
-  .termo:focus-visible { outline: 2px solid var(--destaque); outline-offset: -2px; }
+  .termo:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
   .termo[aria-current="true"] {
-    background: var(--destaque-claro);
-    color: var(--destaque);
+    background: var(--acento-claro);
+    color: var(--acento);
     font-weight: 700;
-    box-shadow: inset 3px 0 0 var(--destaque);
+    box-shadow: inset 4px 0 0 var(--acento);
+  }
+  .pontos { display: inline-flex; gap: .25rem; flex: none; }
+  .pontos i {
+    width: .55rem; height: .55rem;
+    border-radius: 50%;
+    background: hsl(var(--h) 65% var(--c-forte-l));
   }
   .aviso { padding: 1rem; color: var(--suave); }
   .var { color: var(--suave); font-weight: 400; }
@@ -236,25 +373,27 @@
   .esq {
     height: .9rem;
     margin: .95rem 1rem;
-    border-radius: 4px;
+    border-radius: 6px;
     background: var(--linha);
     animation: pulso 1.4s ease-in-out infinite;
   }
-  .esq.letra-esq { width: 1.2rem; height: 1.1rem; margin-bottom: .3rem; background: var(--destaque-claro); }
+  .esq.letra-esq { width: 1.9rem; height: 1.9rem; margin-bottom: .3rem; border-radius: 9px; background: var(--acento-claro); }
   @keyframes pulso { 50% { opacity: .45; } }
   @media (prefers-reduced-motion: reduce) {
     .esq { animation: none; }
   }
 
-  /* Palco */
-  .palco { position: sticky; top: 1rem; }
-  .cabecalho-termo {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .5rem 1rem;
-    margin: 0 0 1rem;
+  /* ====== Palco ====== */
+  .palco {
+    position: sticky;
+    top: 1rem;
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    border-radius: 18px;
+    padding: 1.6rem;
+    box-shadow: var(--sombra);
   }
+  .cabecalho-termo { margin: 0 0 1.2rem; }
   .palco h2 {
     font-family: "Literata", Georgia, serif;
     font-weight: 500;
@@ -262,37 +401,48 @@
     line-height: 1.15;
     margin: 0;
   }
-  .etiquetas { display: flex; flex-wrap: wrap; gap: .4rem; }
+  /* Etiquetas: agora ficam acima do título */
+  .etiquetas { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
   .etiquetas:empty { display: none; }
-  /* Etiqueta da categoria (coluna G): clicar filtra a lista por ela */
   .etiqueta {
-    display: inline-block;
+    --h: 174;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
     font: inherit;
-    padding: .15rem .75rem;
+    padding: .2rem .75rem;
     border-radius: 999px;
-    background: var(--destaque-claro);
-    color: var(--destaque);
-    border: 1px solid var(--destaque);
-    font-size: .9rem;
+    background: hsl(var(--h) 70% var(--c-bg-l));
+    color: hsl(var(--h) 55% var(--c-fg-l));
+    border: 1px solid hsl(var(--h) 50% var(--c-borda-l));
+    font-size: .85rem;
     font-weight: 700;
     line-height: 1.5;
     cursor: pointer;
   }
-  .etiqueta:hover { background: var(--destaque); color: var(--papel); }
-  .etiqueta:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+  .etiqueta:hover {
+    background: hsl(var(--h) 60% var(--c-forte-l));
+    border-color: hsl(var(--h) 60% var(--c-forte-l));
+    color: var(--c-sobre);
+  }
+  .etiqueta:focus-visible { outline: 2px solid hsl(var(--h) 55% var(--c-forte-l)); outline-offset: 2px; }
 
   /* Velocidade do vídeo */
   .velocidade {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     flex-wrap: wrap;
     gap: .4rem;
-    margin: 0 0 1rem;
+    margin: 0 0 1.1rem;
+    padding: .35rem .5rem .35rem .8rem;
+    border-radius: 999px;
+    background: var(--fundo);
+    border: 1px solid var(--linha);
     font-size: .9rem;
     color: var(--suave);
   }
   .velocidade[hidden] { display: none; }
-  .velocidade .rotulo { margin-right: .3rem; }
+  .velocidade .rotulo { display: inline-flex; align-items: center; gap: .35rem; margin-right: .2rem; font-weight: 700; }
 
   /* Até duas mídias lado a lado; em telas estreitas ficam empilhadas */
   .midias {
@@ -305,9 +455,9 @@
 
   .video {
     aspect-ratio: 16 / 9;
-    background: var(--papel);
+    background: var(--fundo);
     border: 1px solid var(--linha);
-    border-radius: 10px;
+    border-radius: 14px;
     overflow: hidden;
     display: grid;
     place-items: center;
@@ -315,6 +465,7 @@
     color: var(--suave);
     text-align: center;
     padding: 0 1rem;
+    box-shadow: var(--sombra);
   }
   /* Posição absoluta: o tamanho original do arquivo não estica a caixa nem corta o vídeo */
   .video iframe, .video video {
@@ -326,68 +477,141 @@
     background: #000;
     object-fit: contain;
   }
-  .palco a { color: var(--destaque); }
-  .externo { margin: .7rem 0 0; font-size: .95rem; }
+  .palco a { color: var(--acento); }
+  .externo { margin: .7rem 0 0; font-size: .92rem; }
   .externo:empty { display: none; }
+  .externo a {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: .25rem .75rem;
+    border-radius: 999px;
+    background: var(--acento-claro);
+  }
+  .externo a:hover { background: var(--acento); color: #fff; }
   /* Sem vídeo: a caixa mostra o equivalente em texto */
   .video.equivalente {
     aspect-ratio: auto;
     min-height: 9rem;
     padding: 2rem 1.5rem;
-    background: var(--destaque-claro);
+    background: var(--grad);
     border-color: transparent;
-    color: var(--tinta);
+    color: #fff;
     font-family: "Literata", Georgia, serif;
     font-weight: 500;
     font-size: clamp(1.4rem, 3vw, 2rem);
     line-height: 1.25;
   }
   .secao-titulo {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
     font-family: "Literata", Georgia, serif;
     font-weight: 700;
-    font-size: 1.15rem;
-    color: var(--destaque);
-    margin: 0 0 .5rem;
+    font-size: 1.1rem;
+    color: var(--tinta);
+    margin: 0 0 .6rem;
   }
-  .bloco { margin-top: 1.6rem; max-width: 70ch; }
+  .bolha {
+    --h: 255;
+    flex: none;
+    width: 2rem; height: 2rem;
+    border-radius: 10px;
+    display: grid; place-items: center;
+    background: hsl(var(--h) 70% var(--c-bg-l));
+    color: hsl(var(--h) 55% var(--c-fg-l));
+  }
+  .bolha .ico { width: 1.05rem; height: 1.05rem; }
+
+  /* Blocos de texto em cartões coloridos */
+  .bloco {
+    --h: 212;
+    margin-top: 1.2rem;
+    max-width: 75ch;
+    padding: 1rem 1.2rem;
+    border-radius: 14px;
+    background: hsl(var(--h) 70% var(--c-suave-l));
+    border: 1px solid hsl(var(--h) 50% var(--c-borda-l));
+  }
+  .bloco[hidden] { display: none; }
   .bloco p { margin: 0; white-space: pre-line; }
+  .bloco.exemplo { --h: 262; }
   .bloco.exemplo p {
     padding: .2rem 0 .2rem 1rem;
-    border-left: 3px solid var(--destaque);
+    border-left: 3px solid hsl(var(--h) 60% var(--c-forte-l));
     font-style: italic;
   }
+  .bloco.fonte { --h: 30; }
   .bloco.fonte p { color: var(--suave); font-size: .95rem; }
-  .vazio { color: var(--suave); }
+  .bloco.fonte a { display: inline-flex; align-items: center; gap: .3rem; }
+
+  /* Palco vazio */
+  .vazio {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .8rem;
+    padding: 2.5rem 1rem;
+    color: var(--suave);
+    text-align: center;
+  }
+  .vazio p { margin: 0; }
+  .bolha-grande {
+    width: 4.5rem; height: 4.5rem;
+    border-radius: 22px;
+    display: grid; place-items: center;
+    background: var(--grad);
+    color: #fff;
+  }
+  .bolha-grande .ico { width: 2.2rem; height: 2.2rem; }
 
   @media (max-width: 760px) {
-    header { padding-top: 1.5rem; }
-    main { grid-template-columns: 1fr; }
-    .palco { position: static; order: -1; }
+    .topo { padding: 1.5rem 1rem 4rem; }
+    .topo p { display: none; }
+    .pilula span { display: none; }
+    main { grid-template-columns: 1fr; padding: 0 1rem 2rem; }
+    .palco { position: static; order: -1; padding: 1.1rem; }
     #termos { max-height: 50vh; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div>
-    <h1>Acervo Libras</h1>
-    <p>Escolha um termo para assistir ao sinal em Libras.</p>
+<header class="topo">
+  <div class="topo-in">
+    <div class="marca">
+      <span class="logo"><svg class="ico" data-icone="mao"></svg></span>
+      <div>
+        <h1>Acervo Libras</h1>
+        <p>Escolha um termo para assistir ao sinal em Libras.</p>
+      </div>
+    </div>
+    <button class="pilula" id="tema" type="button" aria-pressed="false">
+      <svg id="icone-tema" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <span id="rotulo-tema">Modo escuro</span>
+    </button>
   </div>
-  <button class="pilula" id="tema" type="button" aria-pressed="false">
-    <svg id="icone-tema" viewBox="0 0 24 24" aria-hidden="true"></svg>
-    <span id="rotulo-tema">Modo escuro</span>
-  </button>
 </header>
 
 <main>
   <section class="lista" aria-label="Termos">
     <div class="busca">
-      <input id="busca" type="search" placeholder="Buscar termo (atalho: /)" aria-label="Buscar termo" aria-keyshortcuts="/">
+      <div class="campo-busca">
+        <svg class="ico lupa" data-icone="busca"></svg>
+        <input id="busca" type="search" placeholder="Buscar termo (atalho: /)" aria-label="Buscar termo" aria-keyshortcuts="/">
+        <button class="limpar-busca" id="limpar-busca" type="button" aria-label="Limpar pesquisa" title="Limpar pesquisa (Esc)" hidden>
+          <svg class="ico mini" data-icone="x"></svg>
+        </button>
+      </div>
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
       <div class="resumo">
         <span id="contagem" aria-live="polite"></span>
-        <button class="limpar" id="limpar" type="button" hidden>Limpar filtros</button>
+        <button class="limpar" id="limpar" type="button" hidden>
+          <svg class="ico mini" data-icone="desfazer"></svg> Limpar filtros
+        </button>
       </div>
       <p class="status" id="status" role="status" hidden></p>
     </div>
@@ -408,33 +632,36 @@
 
   <section class="palco" aria-live="polite">
     <div class="cabecalho-termo">
-      <h2 id="titulo">Nenhum termo selecionado</h2>
       <div class="etiquetas" id="etiquetas"></div>
+      <h2 id="titulo">Nenhum termo selecionado</h2>
     </div>
 
     <div class="velocidade" id="velocidade" role="group" aria-label="Velocidade do vídeo" hidden>
-      <span class="rotulo">Velocidade</span>
+      <span class="rotulo"><svg class="ico" data-icone="velocidade"></svg> Velocidade</span>
       <button class="chip" type="button" data-vel="0.5" aria-pressed="false">0,5×</button>
       <button class="chip" type="button" data-vel="0.75" aria-pressed="false">0,75×</button>
       <button class="chip" type="button" data-vel="1" aria-pressed="true">1×</button>
     </div>
 
     <div class="midias" id="midias">
-      <p class="vazio">Selecione um termo na lista</p>
+      <div class="vazio">
+        <span class="bolha-grande"><svg class="ico" data-icone="mao"></svg></span>
+        <p>Selecione um termo na lista para ver o sinal.</p>
+      </div>
     </div>
 
     <div class="bloco" id="bloco-definicao" hidden>
-      <h3 class="secao-titulo">Definição</h3>
+      <h3 class="secao-titulo"><span class="bolha" style="--h:212"><svg class="ico" data-icone="livro"></svg></span> Definição</h3>
       <p id="definicao"></p>
     </div>
 
     <div class="bloco exemplo" id="bloco-exemplo" hidden>
-      <h3 class="secao-titulo">Exemplo</h3>
+      <h3 class="secao-titulo"><span class="bolha" style="--h:262"><svg class="ico" data-icone="balao"></svg></span> Exemplo</h3>
       <p id="exemplo"></p>
     </div>
 
     <div class="bloco fonte" id="bloco-fonte" hidden>
-      <h3 class="secao-titulo">Fonte</h3>
+      <h3 class="secao-titulo"><span class="bolha" style="--h:30"><svg class="ico" data-icone="link"></svg></span> Fonte</h3>
       <p id="fonte"></p>
     </div>
   </section>
@@ -454,6 +681,7 @@
 
   const elLista = document.getElementById("termos");
   const elBusca = document.getElementById("busca");
+  const elLimparBusca = document.getElementById("limpar-busca");
   const elMidias = document.getElementById("midias");
   const elFiltros = document.getElementById("filtros");
   const elContagem = document.getElementById("contagem");
@@ -464,6 +692,42 @@
 
   let itens = [];
   let categoriaAtiva = ""; // vazio = todas
+
+  // ====== ÍCONES ======
+  const ICONES = {
+    mao: '<path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.3l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/>',
+    busca: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    etiqueta: '<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.2"/>',
+    video: '<rect x="2" y="5" width="14" height="14" rx="2"/><path d="m22 8-6 4 6 4z"/>',
+    texto: '<path d="M4 7V5h16v2M9 19h6M12 5v14"/>',
+    livro: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+    balao: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+    externo: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    velocidade: '<path d="m12 14 4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/>',
+    grade: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    lista: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    desfazer: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+    semRede: '<path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2-1.4M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 11 5M12 20h.01"/>'
+  };
+  const icone = (nome, classe = "ico") =>
+    `<svg class="${classe}" viewBox="0 0 24 24" aria-hidden="true">${ICONES[nome]}</svg>`;
+  // Preenche os ícones escritos direto no HTML
+  document.querySelectorAll("svg[data-icone]").forEach(s => {
+    s.setAttribute("viewBox", "0 0 24 24");
+    s.setAttribute("aria-hidden", "true");
+    s.innerHTML = ICONES[s.dataset.icone] || "";
+  });
+
+  // Cada categoria ganha sempre a mesma cor (matiz), a partir do nome
+  const PALETA = [174, 212, 262, 330, 18, 140, 290, 195, 352, 230];
+  function cor(nome) {
+    let h = 0;
+    for (const ch of nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase())
+      h = (h * 31 + ch.codePointAt(0)) >>> 0;
+    return PALETA[h % PALETA.length];
+  }
 
   // ====== ARMAZENAMENTO (protegido: pode estar bloqueado no navegador) ======
   const guardar = (chave, valor) => { try { localStorage.setItem(chave, valor); } catch (e) {} };
@@ -596,21 +860,23 @@
     elFiltros.replaceChildren();
     if (!cats.length) return;
 
-    const criar = (rotulo, valor, n) => {
+    const criar = (rotulo, valor, n, matiz, nomeIcone) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "chip";
       b.dataset.cat = valor;
+      b.style.setProperty("--h", matiz);
       b.setAttribute("aria-pressed", categoriaAtiva === valor);
+      b.innerHTML = icone(nomeIcone, "ico mini");
       b.append(rotulo);
       const s = document.createElement("span");
       s.className = "n";
-      s.textContent = ` ${n}`;
+      s.textContent = n;
       b.append(s);
       return b;
     };
-    elFiltros.append(criar("Todas", "", base.length));
-    for (const c of cats) elFiltros.append(criar(c, c, contagem.get(c)));
+    elFiltros.append(criar("Todas", "", base.length, 255, "grade"));
+    for (const c of cats) elFiltros.append(criar(c, c, contagem.get(c), cor(c), "etiqueta"));
   }
 
   function desenharLista() {
@@ -619,8 +885,10 @@
     const rolagem = elLista.scrollTop;
 
     desenharFiltros();
-    elContagem.textContent = visiveis.length === 1 ? "1 termo" : `${visiveis.length} termos`;
+    elContagem.innerHTML = icone("lista", "ico mini") +
+      (visiveis.length === 1 ? "1 termo" : `${visiveis.length} termos`);
     elLimpar.hidden = !(filtro || categoriaAtiva);
+    elLimparBusca.hidden = !elBusca.value;
 
     if (!itens.length) {
       elLista.innerHTML = `<p class="aviso">A planilha ainda não tem termos com vídeo ou equivalente.</p>`;
@@ -636,10 +904,14 @@
     let html = "", letraAtual = "";
     for (const item of visiveis) {
       const letra = (normalizar(item.termo)[0] || "#").toUpperCase();
-      if (letra !== letraAtual) { html += `<div class="letra">${letra}</div>`; letraAtual = letra; }
+      if (letra !== letraAtual) { html += `<div class="letra"><span>${esc(letra)}</span></div>`; letraAtual = letra; }
       const atual = location.hash.slice(1) === item.slug;
       const extra = item.variacao > 1 ? ` <span class="var">(${item.variacao})</span>` : "";
-      html += `<button class="termo" data-slug="${item.slug}" aria-current="${atual}">${esc(item.termo)}${extra}</button>`;
+      const pontos = item.categorias.slice(0, 4).map(c => `<i style="--h:${cor(c)}"></i>`).join("");
+      html += `<button class="termo" data-slug="${item.slug}" aria-current="${atual}">` +
+        `<span>${esc(item.termo)}${extra}</span>` +
+        (pontos ? `<span class="pontos" aria-hidden="true">${pontos}</span>` : "") +
+        `</button>`;
     }
     elLista.innerHTML = html;
     elLista.scrollTop = rolagem;
@@ -667,13 +939,15 @@
     const externo = document.createElement("p");
     externo.className = "externo";
 
+    let rotulo, nomeIcone, matiz;
+
     if (!ehUrl(valor)) {
       // Sem link: o texto da célula é o equivalente
-      h.textContent = "Equivalente" + sufixo;
+      rotulo = "Equivalente"; nomeIcone = "texto"; matiz = 262;
       caixa.classList.add("equivalente");
       caixa.textContent = valor;
     } else {
-      h.textContent = "Sinal em Libras" + sufixo;
+      rotulo = "Sinal em Libras"; nomeIcone = "video"; matiz = 174;
       const id = idYoutube(valor);
       const ehArquivo = /\.(mp4|webm|mov)(\?|$)/i.test(valor);
       if (id) {
@@ -718,8 +992,12 @@
       a.target = "_blank";
       a.rel = "noopener";
       a.textContent = id ? "Abrir no YouTube" : "Abrir vídeo original";
+      a.insertAdjacentHTML("beforeend", icone("externo", "ico mini"));
       externo.appendChild(a);
     }
+
+    h.innerHTML = `<span class="bolha" style="--h:${matiz}">${icone(nomeIcone)}</span>`;
+    h.append(rotulo + sufixo);
 
     fig.append(h, caixa, externo);
     return fig;
@@ -745,6 +1023,7 @@
         catch { rotulo = nome; }
       }
       a.textContent = rotulo || link;
+      a.insertAdjacentHTML("beforeend", icone("externo", "ico mini"));
       p.appendChild(a);
     } else {
       p.textContent = nome;
@@ -764,12 +1043,14 @@
     document.getElementById("titulo").textContent =
       item.termo + (item.variacao > 1 ? ` (${item.variacao})` : "");
 
-    // Etiquetas (coluna G): uma por categoria; clicar filtra a lista por ela
+    // Etiquetas (coluna G), acima do título; clicar filtra a lista por ela
     elEtiquetas.replaceChildren(...item.categorias.map(c => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "etiqueta";
-      b.textContent = c;
+      b.style.setProperty("--h", cor(c));
+      b.innerHTML = icone("etiqueta", "ico mini");
+      b.append(c);
       b.dataset.cat = c;
       b.title = `Ver só a categoria ${c}`;
       return b;
@@ -811,6 +1092,13 @@
   elLimpar.addEventListener("click", () => {
     elBusca.value = "";
     definirCategoria("");
+  });
+  // Botão × dentro do campo: limpa só a pesquisa e devolve o foco ao campo
+  elLimparBusca.addEventListener("click", () => {
+    elBusca.value = "";
+    desenharLista();
+    elLista.scrollTop = 0;
+    elBusca.focus();
   });
   elBusca.addEventListener("input", () => {
     desenharLista();
@@ -954,7 +1242,8 @@
       console.error(err);
       if (textoMostrado !== null) {
         const quando = new Date(cache.t).toLocaleDateString("pt-BR");
-        elStatus.textContent = `Sem conexão com a planilha. Mostrando a cópia salva em ${quando}; os vídeos precisam de internet.`;
+        elStatus.innerHTML = icone("semRede") +
+          `<span>Sem conexão com a planilha. Mostrando a cópia salva em ${esc(quando)}; os vídeos precisam de internet.</span>`;
         elStatus.hidden = false;
       } else {
         elLista.innerHTML = `<p class="aviso">Não foi possível ler a planilha.<br><small>Detalhe: ${esc(err.message)}</small></p>`;
