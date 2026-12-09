@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Acervo Libras</title>
+<title>Acervo Libras — Repositório Terminológico</title>
 <!-- Aplica o tema salvo antes de desenhar a página, para não piscar -->
 <script>
   try {
@@ -13,7 +13,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
 <style>
   /* =========================================================
      Colunas da planilha:
@@ -22,77 +22,96 @@
      (a coluna G aceita várias categorias separadas por vírgula ou ponto e vírgula)
      ========================================================= */
   :root {
-    --tinta: #1B2430;
-    --fundo: #F3F5FB;
+    --tinta: #1A1E24;
+    --fundo: #F6F5F0;
     --papel: #FFFFFF;
-    --linha: #E2E6F0;
-    --suave: #5B6675;
-    --destaque: #0E7C7B;
-    --destaque-claro: #E0F3F1;
-    --acento: #6D4AFF;
-    --acento-claro: #EEE9FF;
-    --grad: linear-gradient(135deg, #0E7C7B 0%, #2F6FDB 55%, #7B4DFF 100%);
-    --sombra: 0 1px 2px rgba(20,30,60,.06), 0 10px 30px rgba(20,30,60,.08);
-    /* Luminosidade das cores de categoria (o matiz vem de --h) */
-    --c-bg-l: 92%;
-    --c-fg-l: 30%;
-    --c-forte-l: 38%;
-    --c-suave-l: 97%;
-    --c-borda-l: 88%;
+    --papel-alt: #FBFBF8;
+    --linha: #DCDAD0;
+    --linha-forte: #BDBAA9;
+    --suave: #565C66;
+    --institucional: #1B365D;
+    --institucional-escuro: #122540;
+    --destaque: #1B365D;
+    --destaque-claro: #EDF1F7;
+    --acento: #7A1C24;
+    --acento-claro: #F9EFF0;
+    --sombra: 0 1px 2px rgba(20, 24, 30, .05);
+    /* Luminosidade das cores de categoria (dessaturadas para sobriedade acadêmica) */
+    --c-sat: 26%;
+    --c-bg-l: 94%;
+    --c-fg-l: 28%;
+    --c-forte-l: 34%;
+    --c-borda-l: 82%;
     --c-sobre: #FFFFFF;
+    --raio: 4px;
+    --fonte-serif: "Literata", Georgia, "Times New Roman", serif;
+    --fonte-sans: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+    --fonte-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
     color-scheme: light;
   }
+
   /* Escuro automático (sistema), a menos que a pessoa tenha escolhido o claro */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --tinta: #E6EBF1;
-      --fundo: #0F141B;
-      --papel: #18202A;
-      --linha: #2A3441;
-      --suave: #9AA6B4;
-      --destaque: #5CC8C4;
-      --destaque-claro: #15302F;
-      --acento: #A28BFF;
-      --acento-claro: #261F45;
-      --grad: linear-gradient(135deg, #0B4F4E 0%, #1E3F80 55%, #45308F 100%);
-      --sombra: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
-      --c-bg-l: 22%;
+      --tinta: #E5E7EB;
+      --fundo: #12151A;
+      --papel: #1A1E25;
+      --papel-alt: #161A20;
+      --linha: #2C323D;
+      --linha-forte: #404857;
+      --suave: #9CA3AF;
+      --institucional: #162030;
+      --institucional-escuro: #0E1520;
+      --destaque: #8AB4E8;
+      --destaque-claro: #202C3D;
+      --acento: #E08E95;
+      --acento-claro: #331F22;
+      --sombra: 0 1px 3px rgba(0, 0, 0, .35);
+      --c-sat: 30%;
+      --c-bg-l: 21%;
       --c-fg-l: 80%;
-      --c-forte-l: 62%;
-      --c-suave-l: 15%;
-      --c-borda-l: 26%;
-      --c-sobre: #0F141B;
+      --c-forte-l: 64%;
+      --c-borda-l: 30%;
+      --c-sobre: #12151A;
       color-scheme: dark;
     }
   }
+
   /* Escuro escolhido no botão */
   :root[data-theme="dark"] {
-    --tinta: #E6EBF1;
-    --fundo: #0F141B;
-    --papel: #18202A;
-    --linha: #2A3441;
-    --suave: #9AA6B4;
-    --destaque: #5CC8C4;
-    --destaque-claro: #15302F;
-    --acento: #A28BFF;
-    --acento-claro: #261F45;
-    --grad: linear-gradient(135deg, #0B4F4E 0%, #1E3F80 55%, #45308F 100%);
-    --sombra: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
-    --c-bg-l: 22%;
+    --tinta: #E5E7EB;
+    --fundo: #12151A;
+    --papel: #1A1E25;
+    --papel-alt: #161A20;
+    --linha: #2C323D;
+    --linha-forte: #404857;
+    --suave: #9CA3AF;
+    --institucional: #162030;
+    --institucional-escuro: #0E1520;
+    --destaque: #8AB4E8;
+    --destaque-claro: #202C3D;
+    --acento: #E08E95;
+    --acento-claro: #331F22;
+    --sombra: 0 1px 3px rgba(0, 0, 0, .35);
+    --c-sat: 30%;
+    --c-bg-l: 21%;
     --c-fg-l: 80%;
-    --c-forte-l: 62%;
-    --c-suave-l: 15%;
-    --c-borda-l: 26%;
-    --c-sobre: #0F141B;
+    --c-forte-l: 64%;
+    --c-borda-l: 30%;
+    --c-sobre: #12151A;
     color-scheme: dark;
   }
-  * { box-sizing: border-box; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
   body {
     margin: 0;
     background: var(--fundo);
     color: var(--tinta);
-    font: 17px/1.55 "Atkinson Hyperlegible", system-ui, sans-serif;
+    font: 16px/1.65 var(--fonte-sans);
+    -webkit-font-smoothing: antialiased;
   }
+
   .sr-only {
     position: absolute;
     width: 1px; height: 1px;
@@ -100,101 +119,122 @@
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
-  /* Ícones (traço, herdam a cor do texto) */
+
+  /* Ícones (traço técnico fino) */
   .ico {
-    width: 1.1em; height: 1.1em;
+    width: 1em; height: 1em;
     flex: none;
     fill: none;
     stroke: currentColor;
-    stroke-width: 2;
+    stroke-width: 1.75;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .ico.mini { width: .9em; height: .9em; }
+  .ico.mini { width: .88em; height: .88em; }
 
-  /* ====== Cabeçalho em degradê ====== */
+  /* ====== Cabeçalho Institucional ====== */
   .topo {
-    background: var(--grad);
-    color: #fff;
-    padding: 2.2rem 1.5rem 4.5rem;
+    background: var(--institucional);
+    color: #F4F5F7;
+    border-bottom: 3px solid var(--acento);
+    padding: 1.5rem 1.5rem 1.4rem;
   }
   .topo-in {
-    max-width: 1200px;
+    max-width: 1220px;
     margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 1.25rem;
   }
   .marca { display: flex; align-items: center; gap: 1rem; }
   .logo {
     flex: none;
-    width: 3.4rem; height: 3.4rem;
-    border-radius: 16px;
+    width: 3rem; height: 3rem;
+    border-radius: var(--raio);
     display: grid; place-items: center;
-    background: rgba(255,255,255,.18);
-    border: 1px solid rgba(255,255,255,.35);
-    backdrop-filter: blur(6px);
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .24);
   }
-  .logo .ico { width: 1.9rem; height: 1.9rem; }
+  .logo .ico { width: 1.65rem; height: 1.65rem; }
+  .eyebrow {
+    font-family: var(--fonte-mono);
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(244, 245, 247, .74);
+    margin: 0 0 .2rem;
+  }
   h1 {
-    font-family: "Literata", Georgia, serif;
+    font-family: var(--fonte-serif);
     font-weight: 700;
-    font-size: clamp(1.9rem, 5vw, 3rem);
-    line-height: 1.05;
-    margin: 0 0 .3rem;
+    font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+    line-height: 1.15;
+    margin: 0 0 .18rem;
     letter-spacing: -.01em;
   }
-  .topo p { margin: 0; opacity: .92; }
+  .topo .subtitulo {
+    margin: 0;
+    font-size: .92rem;
+    color: rgba(244, 245, 247, .85);
+  }
 
-  /* Botão em forma de pílula (tema) */
+  /* Botão de tema sóbrio */
   .pilula {
     flex: none;
     display: inline-flex;
     align-items: center;
-    gap: .5rem;
-    font: inherit;
-    font-size: .95rem;
+    gap: .45rem;
+    font-family: var(--fonte-sans);
+    font-size: .86rem;
     font-weight: 700;
-    color: #fff;
-    background: rgba(255,255,255,.16);
-    border: 1px solid rgba(255,255,255,.4);
-    border-radius: 999px;
-    padding: .5rem 1rem;
+    color: #F4F5F7;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: var(--raio);
+    padding: .45rem .8rem;
     cursor: pointer;
-    backdrop-filter: blur(6px);
+    transition: background .15s, border-color .15s;
   }
-  .pilula:hover { background: rgba(255,255,255,.28); }
+  .pilula:hover {
+    background: rgba(255, 255, 255, .16);
+    border-color: rgba(255, 255, 255, .45);
+  }
   .pilula:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  .pilula svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pilula svg {
+    width: 1rem; height: 1rem;
+    fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
 
+  /* ====== Grade Principal ====== */
   main {
-    max-width: 1200px;
-    margin: -3rem auto 0;
+    max-width: 1220px;
+    margin: 1.75rem auto 0;
     padding: 0 1.5rem 3rem;
     display: grid;
-    grid-template-columns: minmax(270px, 350px) 1fr;
-    gap: 1.6rem;
+    grid-template-columns: minmax(280px, 355px) 1fr;
+    gap: 1.75rem;
     align-items: start;
   }
 
-  /* ====== Lista de termos ====== */
+  /* ====== Índice Alfabético (Lateral) ====== */
   .lista {
     background: var(--papel);
     border: 1px solid var(--linha);
-    border-radius: 18px;
+    border-radius: var(--raio);
     overflow: hidden;
     box-shadow: var(--sombra);
   }
   .busca {
     padding: 1rem;
     border-bottom: 1px solid var(--linha);
-    background: var(--papel);
+    background: var(--papel-alt);
   }
   .campo-busca { position: relative; }
   .campo-busca .lupa {
     position: absolute;
-    left: .85rem; top: 50%;
+    left: .75rem; top: 50%;
     transform: translateY(-50%);
     color: var(--suave);
     pointer-events: none;
@@ -202,253 +242,320 @@
   .busca input {
     width: 100%;
     font: inherit;
-    padding: .65rem 2.7rem .65rem 2.6rem;
-    border: 1px solid var(--linha);
-    border-radius: 12px;
-    background: var(--fundo);
+    font-size: .95rem;
+    padding: .55rem 2.3rem .55rem 2.3rem;
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--raio);
+    background: var(--papel);
     color: var(--tinta);
     transition: border-color .15s, box-shadow .15s;
   }
+  .busca input::placeholder { color: var(--suave); }
   .busca input:focus {
     outline: none;
-    border-color: var(--acento);
-    box-shadow: 0 0 0 3px var(--acento-claro);
+    border-color: var(--destaque);
+    box-shadow: 0 0 0 2px var(--destaque-claro);
   }
   .busca input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
-  /* Botão de limpar pesquisa (×) */
+
   .limpar-busca {
     position: absolute;
-    right: .45rem; top: 50%;
+    right: .4rem; top: 50%;
     transform: translateY(-50%);
-    width: 1.9rem; height: 1.9rem;
+    width: 1.7rem; height: 1.7rem;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--raio);
     display: grid; place-items: center;
-    background: var(--linha);
-    color: var(--tinta);
+    background: transparent;
+    color: var(--suave);
     cursor: pointer;
   }
   .limpar-busca[hidden] { display: none; }
-  .limpar-busca:hover { background: var(--acento); color: #fff; }
-  .limpar-busca:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+  .limpar-busca:hover { background: var(--linha); color: var(--tinta); }
+  .limpar-busca:focus-visible { outline: 2px solid var(--destaque); outline-offset: 1px; }
 
-  /* Filtro por categoria */
+  /* Filtro por domínio/categoria */
   .filtros {
     display: flex;
     flex-wrap: wrap;
-    gap: .4rem;
-    margin-top: .8rem;
-    max-height: min(16rem, 38vh);
+    gap: .35rem;
+    margin-top: .75rem;
+    max-height: min(14rem, 34vh);
     overflow-y: auto;
   }
   .filtros:empty { display: none; }
 
-  /* Chip colorido: o matiz vem de --h */
   .chip {
-    --h: 255;
+    --h: 215;
     display: inline-flex;
     align-items: center;
     gap: .35rem;
-    font: inherit;
-    font-size: .88rem;
-    line-height: 1.4;
-    padding: .25rem .75rem;
-    border-radius: 999px;
-    border: 1px solid transparent;
-    background: hsl(var(--h) 70% var(--c-bg-l));
-    color: hsl(var(--h) 55% var(--c-fg-l));
+    font-family: var(--fonte-sans);
+    font-size: .8rem;
+    line-height: 1.35;
+    padding: .22rem .55rem;
+    border-radius: var(--raio);
+    border: 1px solid var(--linha);
+    background: var(--papel);
+    color: var(--tinta);
     cursor: pointer;
-    transition: transform .1s, border-color .15s;
+    transition: background .12s, border-color .12s, color .12s;
   }
-  .chip:hover { border-color: hsl(var(--h) 55% var(--c-forte-l)); }
-  .chip:active { transform: scale(.97); }
-  .chip:focus-visible { outline: 2px solid hsl(var(--h) 55% var(--c-forte-l)); outline-offset: 1px; }
+  .chip .ico { color: hsl(var(--h) var(--c-sat) var(--c-forte-l)); }
+  .chip:hover {
+    border-color: var(--linha-forte);
+    background: var(--fundo);
+  }
+  .chip:focus-visible { outline: 2px solid var(--destaque); outline-offset: 1px; }
   .chip[aria-pressed="true"] {
-    background: hsl(var(--h) 60% var(--c-forte-l));
-    border-color: hsl(var(--h) 60% var(--c-forte-l));
+    background: var(--destaque);
+    border-color: var(--destaque);
     color: var(--c-sobre);
     font-weight: 700;
   }
+  .chip[aria-pressed="true"] .ico { color: inherit; }
   .chip .n {
-    font-size: .78rem;
-    font-weight: 700;
-    padding: 0 .4rem;
-    border-radius: 999px;
-    background: rgba(127,127,127,.18);
+    font-family: var(--fonte-mono);
+    font-size: .72rem;
+    opacity: .78;
+    margin-left: .1rem;
   }
+
   .resumo {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: .5rem;
-    margin-top: .8rem;
-    font-size: .9rem;
+    margin-top: .75rem;
+    padding-top: .6rem;
+    border-top: 1px solid var(--linha);
+    font-family: var(--fonte-mono);
+    font-size: .78rem;
     color: var(--suave);
   }
-  #contagem { display: inline-flex; align-items: center; gap: .4rem; }
+  #contagem { display: inline-flex; align-items: center; gap: .35rem; }
+
   .limpar {
     display: inline-flex;
     align-items: center;
-    gap: .3rem;
-    font: inherit;
-    font-size: .88rem;
+    gap: .25rem;
+    font-family: var(--fonte-sans);
+    font-size: .8rem;
     font-weight: 700;
     color: var(--acento);
-    background: var(--acento-claro);
-    border: 0;
-    border-radius: 999px;
-    padding: .2rem .7rem;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--raio);
+    padding: .15rem .45rem;
     cursor: pointer;
   }
   .limpar[hidden] { display: none; }
-  .limpar:hover { background: var(--acento); color: #fff; }
-  .limpar:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+  .limpar:hover { background: var(--acento-claro); border-color: var(--acento); }
+  .limpar:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+
   .status {
     display: flex;
     gap: .5rem;
     align-items: flex-start;
     margin: .7rem 0 0;
-    padding: .5rem .75rem;
-    font-size: .88rem;
+    padding: .55rem .7rem;
+    font-size: .84rem;
+    line-height: 1.45;
     color: var(--tinta);
-    background: hsl(30 90% var(--c-bg-l));
-    border-radius: 10px;
+    background: var(--acento-claro);
+    border-left: 3px solid var(--acento);
+    border-radius: 0 var(--raio) var(--raio) 0;
   }
-  .status .ico { margin-top: .15rem; color: hsl(25 80% var(--c-forte-l)); }
+  .status .ico { margin-top: .15rem; color: var(--acento); }
   .status[hidden] { display: none; }
 
-  #termos { max-height: 62vh; overflow-y: auto; padding-bottom: .5rem; }
+  #termos { max-height: 64vh; overflow-y: auto; }
+
+  /* Divisor alfabético estilo dicionário impresso */
   .letra {
     position: sticky;
     top: 0;
     z-index: 1;
-    background: var(--papel);
-    padding: .7rem 1rem .3rem;
+    background: var(--papel-alt);
+    border-top: 1px solid var(--linha);
+    border-bottom: 1px solid var(--linha);
+    padding: .3rem 1rem;
   }
+  .letra:first-child { border-top: 0; }
   .letra span {
-    display: inline-grid;
-    place-items: center;
-    min-width: 1.9rem; height: 1.9rem;
-    border-radius: 9px;
-    background: var(--grad);
-    color: #fff;
-    font-family: "Literata", Georgia, serif;
+    font-family: var(--fonte-serif);
     font-weight: 700;
-    font-size: 1rem;
+    font-size: .95rem;
+    color: var(--destaque);
+    letter-spacing: .04em;
   }
+
   .termo {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: .6rem;
-    width: calc(100% - 1rem);
-    margin: 0 .5rem;
+    width: 100%;
     text-align: left;
     font: inherit;
+    font-size: .95rem;
     color: inherit;
     background: none;
     border: 0;
-    border-radius: 10px;
-    padding: .5rem .75rem;
+    border-bottom: 1px solid var(--linha);
+    padding: .55rem 1rem;
     cursor: pointer;
+    transition: background .1s;
   }
+  .termo:last-child { border-bottom: 0; }
   .termo:hover { background: var(--fundo); }
-  .termo:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
+  .termo:focus-visible { outline: 2px solid var(--destaque); outline-offset: -2px; }
   .termo[aria-current="true"] {
-    background: var(--acento-claro);
-    color: var(--acento);
+    background: var(--destaque-claro);
+    color: var(--destaque);
     font-weight: 700;
-    box-shadow: inset 4px 0 0 var(--acento);
+    box-shadow: inset 3px 0 0 var(--destaque);
   }
   .pontos { display: inline-flex; gap: .25rem; flex: none; }
   .pontos i {
-    width: .55rem; height: .55rem;
+    width: .42rem; height: .42rem;
     border-radius: 50%;
-    background: hsl(var(--h) 65% var(--c-forte-l));
+    background: hsl(var(--h) var(--c-sat) var(--c-forte-l));
+    opacity: .85;
   }
-  .aviso { padding: 1rem; color: var(--suave); }
-  .var { color: var(--suave); font-weight: 400; }
+  .aviso { padding: 1.25rem 1rem; color: var(--suave); font-size: .92rem; }
+  .var {
+    color: var(--suave);
+    font-family: var(--fonte-mono);
+    font-size: .82rem;
+    font-weight: 400;
+  }
 
   /* Esqueleto de carregamento */
   .esq {
-    height: .9rem;
-    margin: .95rem 1rem;
-    border-radius: 6px;
+    height: .85rem;
+    margin: .9rem 1rem;
+    border-radius: 2px;
     background: var(--linha);
     animation: pulso 1.4s ease-in-out infinite;
   }
-  .esq.letra-esq { width: 1.9rem; height: 1.9rem; margin-bottom: .3rem; border-radius: 9px; background: var(--acento-claro); }
+  .esq.letra-esq { width: 1.4rem; height: 1.1rem; margin-bottom: .4rem; background: var(--destaque-claro); }
   @keyframes pulso { 50% { opacity: .45; } }
-  @media (prefers-reduced-motion: reduce) {
-    .esq { animation: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .esq { animation: none; } }
 
-  /* ====== Palco ====== */
+  /* ====== Ficha Terminológica (Palco) ====== */
   .palco {
     position: sticky;
-    top: 1rem;
+    top: 1.25rem;
     background: var(--papel);
     border: 1px solid var(--linha);
-    border-radius: 18px;
-    padding: 1.6rem;
+    border-radius: var(--raio);
+    padding: 2rem 2.25rem;
     box-shadow: var(--sombra);
   }
-  .cabecalho-termo { margin: 0 0 1.2rem; }
+  .cabecalho-termo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: .75rem 1.25rem;
+    margin: 0 0 1.4rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--tinta);
+  }
+  .cabecalho-termo-esq { min-width: 0; flex: 1 1 240px; }
   .palco h2 {
-    font-family: "Literata", Georgia, serif;
-    font-weight: 500;
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-family: var(--fonte-serif);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
     line-height: 1.15;
     margin: 0;
+    color: var(--tinta);
   }
-  /* Etiquetas: agora ficam acima do título */
-  .etiquetas { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
+
+  /* Etiquetas taxonômicas */
+  .etiquetas { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .55rem; }
   .etiquetas:empty { display: none; }
   .etiqueta {
-    --h: 174;
+    --h: 215;
     display: inline-flex;
     align-items: center;
-    gap: .35rem;
-    font: inherit;
-    padding: .2rem .75rem;
-    border-radius: 999px;
-    background: hsl(var(--h) 70% var(--c-bg-l));
-    color: hsl(var(--h) 55% var(--c-fg-l));
-    border: 1px solid hsl(var(--h) 50% var(--c-borda-l));
-    font-size: .85rem;
-    font-weight: 700;
-    line-height: 1.5;
+    gap: .3rem;
+    font-family: var(--fonte-mono);
+    font-size: .74rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    padding: .18rem .55rem;
+    border-radius: 2px;
+    background: hsl(var(--h) var(--c-sat) var(--c-bg-l));
+    color: hsl(var(--h) var(--c-sat) var(--c-fg-l));
+    border: 1px solid hsl(var(--h) var(--c-sat) var(--c-borda-l));
     cursor: pointer;
+    transition: background .12s, color .12s, border-color .12s;
   }
   .etiqueta:hover {
-    background: hsl(var(--h) 60% var(--c-forte-l));
-    border-color: hsl(var(--h) 60% var(--c-forte-l));
+    background: hsl(var(--h) var(--c-sat) var(--c-forte-l));
+    border-color: hsl(var(--h) var(--c-sat) var(--c-forte-l));
     color: var(--c-sobre);
   }
-  .etiqueta:focus-visible { outline: 2px solid hsl(var(--h) 55% var(--c-forte-l)); outline-offset: 2px; }
+  .etiqueta:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
 
-  /* Velocidade do vídeo */
+  /* Botão Citar (ABNT) */
+  .btn-citar {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-family: var(--fonte-sans);
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--destaque);
+    background: var(--papel-alt);
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--raio);
+    padding: .35rem .7rem;
+    cursor: pointer;
+    transition: background .12s, border-color .12s;
+  }
+  .btn-citar[hidden] { display: none; }
+  .btn-citar:hover { background: var(--destaque-claro); border-color: var(--destaque); }
+  .btn-citar:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+
+  /* Controle segmentado de velocidade */
   .velocidade {
     display: inline-flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: .4rem;
-    margin: 0 0 1.1rem;
-    padding: .35rem .5rem .35rem .8rem;
-    border-radius: 999px;
-    background: var(--fundo);
+    gap: .3rem;
+    margin: 0 0 1.25rem;
+    padding: .3rem .45rem .3rem .65rem;
+    border-radius: var(--raio);
+    background: var(--papel-alt);
     border: 1px solid var(--linha);
-    font-size: .9rem;
+    font-size: .84rem;
     color: var(--suave);
   }
   .velocidade[hidden] { display: none; }
-  .velocidade .rotulo { display: inline-flex; align-items: center; gap: .35rem; margin-right: .2rem; font-weight: 700; }
+  .velocidade .rotulo {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    margin-right: .35rem;
+    font-family: var(--fonte-mono);
+    font-size: .76rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .velocidade .chip {
+    font-family: var(--fonte-mono);
+    font-size: .78rem;
+    padding: .18rem .5rem;
+  }
 
-  /* Até duas mídias lado a lado; em telas estreitas ficam empilhadas */
+  /* Mídias (até duas lado a lado) */
   .midias {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 1.2rem;
+    gap: 1.4rem;
     align-items: start;
   }
   .midia { margin: 0; min-width: 0; }
@@ -456,8 +563,8 @@
   .video {
     aspect-ratio: 16 / 9;
     background: var(--fundo);
-    border: 1px solid var(--linha);
-    border-radius: 14px;
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--raio);
     overflow: hidden;
     display: grid;
     place-items: center;
@@ -465,9 +572,7 @@
     color: var(--suave);
     text-align: center;
     padding: 0 1rem;
-    box-shadow: var(--sombra);
   }
-  /* Posição absoluta: o tamanho original do arquivo não estica a caixa nem corta o vídeo */
   .video iframe, .video video {
     position: absolute;
     inset: 0;
@@ -477,104 +582,130 @@
     background: #000;
     object-fit: contain;
   }
-  .palco a { color: var(--acento); }
-  .externo { margin: .7rem 0 0; font-size: .92rem; }
+  .palco a {
+    color: var(--destaque);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+  .palco a:hover { color: var(--acento); }
+
+  .externo { margin: .55rem 0 0; font-size: .85rem; }
   .externo:empty { display: none; }
   .externo a {
     display: inline-flex;
     align-items: center;
-    gap: .35rem;
+    gap: .3rem;
     font-weight: 700;
     text-decoration: none;
-    padding: .25rem .75rem;
-    border-radius: 999px;
-    background: var(--acento-claro);
   }
-  .externo a:hover { background: var(--acento); color: #fff; }
-  /* Sem vídeo: a caixa mostra o equivalente em texto */
+  .externo a:hover { text-decoration: underline; }
+
+  /* Equivalente textual (sem vídeo) */
   .video.equivalente {
     aspect-ratio: auto;
-    min-height: 9rem;
-    padding: 2rem 1.5rem;
-    background: var(--grad);
-    border-color: transparent;
-    color: #fff;
-    font-family: "Literata", Georgia, serif;
-    font-weight: 500;
-    font-size: clamp(1.4rem, 3vw, 2rem);
-    line-height: 1.25;
+    min-height: 7.5rem;
+    padding: 1.75rem 1.5rem;
+    background: var(--papel-alt);
+    border: 1px solid var(--linha-forte);
+    border-left: 4px solid var(--destaque);
+    color: var(--tinta);
+    font-family: var(--fonte-serif);
+    font-weight: 600;
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    line-height: 1.3;
   }
+
+  /* Títulos de seção acadêmicos */
   .secao-titulo {
     display: flex;
     align-items: center;
-    gap: .55rem;
-    font-family: "Literata", Georgia, serif;
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--tinta);
-    margin: 0 0 .6rem;
+    gap: .45rem;
+    font-family: var(--fonte-mono);
+    font-weight: 500;
+    font-size: .78rem;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--suave);
+    margin: 0 0 .55rem;
   }
-  .bolha {
-    --h: 255;
-    flex: none;
-    width: 2rem; height: 2rem;
-    border-radius: 10px;
-    display: grid; place-items: center;
-    background: hsl(var(--h) 70% var(--c-bg-l));
-    color: hsl(var(--h) 55% var(--c-fg-l));
-  }
-  .bolha .ico { width: 1.05rem; height: 1.05rem; }
+  .secao-titulo .ico { color: var(--destaque); }
 
-  /* Blocos de texto em cartões coloridos */
+  /* Blocos textuais com divisores editoriais */
   .bloco {
-    --h: 212;
-    margin-top: 1.2rem;
-    max-width: 75ch;
-    padding: 1rem 1.2rem;
-    border-radius: 14px;
-    background: hsl(var(--h) 70% var(--c-suave-l));
-    border: 1px solid hsl(var(--h) 50% var(--c-borda-l));
+    margin-top: 1.5rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--linha);
+    max-width: 72ch;
   }
   .bloco[hidden] { display: none; }
   .bloco p { margin: 0; white-space: pre-line; }
-  .bloco.exemplo { --h: 262; }
+
   .bloco.exemplo p {
-    padding: .2rem 0 .2rem 1rem;
-    border-left: 3px solid hsl(var(--h) 60% var(--c-forte-l));
+    padding: .25rem 0 .25rem 1rem;
+    border-left: 3px solid var(--linha-forte);
+    font-family: var(--fonte-serif);
     font-style: italic;
+    color: var(--tinta);
   }
-  .bloco.fonte { --h: 30; }
-  .bloco.fonte p { color: var(--suave); font-size: .95rem; }
+  .bloco.fonte p {
+    color: var(--suave);
+    font-size: .92rem;
+  }
   .bloco.fonte a { display: inline-flex; align-items: center; gap: .3rem; }
 
-  /* Palco vazio */
+  /* Estado vazio do palco */
   .vazio {
     grid-column: 1 / -1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: .8rem;
-    padding: 2.5rem 1rem;
+    gap: .75rem;
+    padding: 3rem 1.5rem;
     color: var(--suave);
     text-align: center;
+    border: 1px dashed var(--linha-forte);
+    border-radius: var(--raio);
+    background: var(--papel-alt);
   }
-  .vazio p { margin: 0; }
-  .bolha-grande {
-    width: 4.5rem; height: 4.5rem;
-    border-radius: 22px;
-    display: grid; place-items: center;
-    background: var(--grad);
-    color: #fff;
+  .vazio p { margin: 0; font-size: .95rem; }
+  .vazio .ico { width: 2rem; height: 2rem; color: var(--destaque); opacity: .75; }
+
+  /* Rodapé institucional */
+  footer {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem 2.5rem;
+    border-top: 1px solid var(--linha);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem 1.5rem;
+    font-size: .82rem;
+    color: var(--suave);
   }
-  .bolha-grande .ico { width: 2.2rem; height: 2.2rem; }
+  footer kbd {
+    font-family: var(--fonte-mono);
+    font-size: .75rem;
+    padding: .1rem .35rem;
+    border: 1px solid var(--linha-forte);
+    border-radius: 3px;
+    background: var(--papel);
+    color: var(--tinta);
+  }
 
   @media (max-width: 760px) {
-    .topo { padding: 1.5rem 1rem 4rem; }
-    .topo p { display: none; }
+    .topo { padding: 1.2rem 1rem; }
+    .topo .subtitulo { display: none; }
     .pilula span { display: none; }
-    main { grid-template-columns: 1fr; padding: 0 1rem 2rem; }
-    .palco { position: static; order: -1; padding: 1.1rem; }
+    main {
+      margin-top: 1rem;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      padding: 0 1rem 2rem;
+    }
+    .palco { position: static; order: -1; padding: 1.25rem; }
     #termos { max-height: 50vh; }
+    footer { padding: 1rem 1rem 2rem; }
   }
 </style>
 </head>
@@ -585,8 +716,9 @@
     <div class="marca">
       <span class="logo"><svg class="ico" data-icone="mao"></svg></span>
       <div>
+        <p class="eyebrow">Repositório Terminológico · Libras</p>
         <h1>Acervo Libras</h1>
-        <p>Escolha um termo para assistir ao sinal em Libras.</p>
+        <p class="subtitulo">Consulta lexicográfica de sinais, definições, exemplos de uso e fontes documentais.</p>
       </div>
     </div>
     <button class="pilula" id="tema" type="button" aria-pressed="false">
@@ -597,27 +729,27 @@
 </header>
 
 <main>
-  <section class="lista" aria-label="Termos">
+  <section class="lista" aria-label="Índice de termos">
     <div class="busca">
       <div class="campo-busca">
         <svg class="ico lupa" data-icone="busca"></svg>
-        <input id="busca" type="search" placeholder="Buscar termo (atalho: /)" aria-label="Buscar termo" aria-keyshortcuts="/">
+        <input id="busca" type="search" placeholder="Pesquisar verbete (atalho: /)" aria-label="Pesquisar verbete" aria-keyshortcuts="/">
         <button class="limpar-busca" id="limpar-busca" type="button" aria-label="Limpar pesquisa" title="Limpar pesquisa (Esc)" hidden>
           <svg class="ico mini" data-icone="x"></svg>
         </button>
       </div>
-      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por domínio"></div>
       <div class="resumo">
         <span id="contagem" aria-live="polite"></span>
         <button class="limpar" id="limpar" type="button" hidden>
-          <svg class="ico mini" data-icone="desfazer"></svg> Limpar filtros
+          <svg class="ico mini" data-icone="desfazer"></svg> Redefinir
         </button>
       </div>
       <p class="status" id="status" role="status" hidden></p>
     </div>
     <div id="termos">
       <div role="status">
-        <span class="sr-only">Carregando termos…</span>
+        <span class="sr-only">Carregando verbetes…</span>
         <div class="esq letra-esq"></div>
         <div class="esq" style="width:62%"></div>
         <div class="esq" style="width:48%"></div>
@@ -630,14 +762,20 @@
     </div>
   </section>
 
-  <section class="palco" aria-live="polite">
+  <article class="palco" aria-live="polite">
     <div class="cabecalho-termo">
-      <div class="etiquetas" id="etiquetas"></div>
-      <h2 id="titulo">Nenhum termo selecionado</h2>
+      <div class="cabecalho-termo-esq">
+        <div class="etiquetas" id="etiquetas"></div>
+        <h2 id="titulo">Nenhum verbete selecionado</h2>
+      </div>
+      <button class="btn-citar" id="btn-citar" type="button" hidden>
+        <svg class="ico mini" data-icone="citar"></svg>
+        <span id="rotulo-citar">Citar (ABNT)</span>
+      </button>
     </div>
 
-    <div class="velocidade" id="velocidade" role="group" aria-label="Velocidade do vídeo" hidden>
-      <span class="rotulo"><svg class="ico" data-icone="velocidade"></svg> Velocidade</span>
+    <div class="velocidade" id="velocidade" role="group" aria-label="Velocidade de reprodução" hidden>
+      <span class="rotulo"><svg class="ico mini" data-icone="velocidade"></svg> Velocidade</span>
       <button class="chip" type="button" data-vel="0.5" aria-pressed="false">0,5×</button>
       <button class="chip" type="button" data-vel="0.75" aria-pressed="false">0,75×</button>
       <button class="chip" type="button" data-vel="1" aria-pressed="true">1×</button>
@@ -645,27 +783,32 @@
 
     <div class="midias" id="midias">
       <div class="vazio">
-        <span class="bolha-grande"><svg class="ico" data-icone="mao"></svg></span>
-        <p>Selecione um termo na lista para ver o sinal.</p>
+        <svg class="ico" data-icone="livro"></svg>
+        <p>Selecione um verbete no índice alfabético para consultar o registro em Libras e sua ficha terminológica.</p>
       </div>
     </div>
 
-    <div class="bloco" id="bloco-definicao" hidden>
-      <h3 class="secao-titulo"><span class="bolha" style="--h:212"><svg class="ico" data-icone="livro"></svg></span> Definição</h3>
+    <section class="bloco" id="bloco-definicao" hidden>
+      <h3 class="secao-titulo"><svg class="ico mini" data-icone="livro"></svg> Definição</h3>
       <p id="definicao"></p>
-    </div>
+    </section>
 
-    <div class="bloco exemplo" id="bloco-exemplo" hidden>
-      <h3 class="secao-titulo"><span class="bolha" style="--h:262"><svg class="ico" data-icone="balao"></svg></span> Exemplo</h3>
+    <section class="bloco exemplo" id="bloco-exemplo" hidden>
+      <h3 class="secao-titulo"><svg class="ico mini" data-icone="balao"></svg> Exemplo de uso</h3>
       <p id="exemplo"></p>
-    </div>
+    </section>
 
-    <div class="bloco fonte" id="bloco-fonte" hidden>
-      <h3 class="secao-titulo"><span class="bolha" style="--h:30"><svg class="ico" data-icone="link"></svg></span> Fonte</h3>
+    <section class="bloco fonte" id="bloco-fonte" hidden>
+      <h3 class="secao-titulo"><svg class="ico mini" data-icone="link"></svg> Fonte documental</h3>
       <p id="fonte"></p>
-    </div>
-  </section>
+    </section>
+  </article>
 </main>
+
+<footer>
+  <span>Acervo Libras · Consulta terminológica de acesso aberto</span>
+  <span>Atalhos: <kbd>/</kbd> pesquisar · <kbd>↑</kbd> <kbd>↓</kbd> navegar · <kbd>Esc</kbd> limpar</span>
+</footer>
 
 <script>
   // ====== CONFIGURAÇÃO ======
@@ -689,8 +832,11 @@
   const elStatus = document.getElementById("status");
   const elEtiquetas = document.getElementById("etiquetas");
   const elVelocidade = document.getElementById("velocidade");
+  const elBtnCitar = document.getElementById("btn-citar");
+  const elRotuloCitar = document.getElementById("rotulo-citar");
 
   let itens = [];
+  let itemAtual = null;
   let categoriaAtiva = ""; // vazio = todas
 
   // ====== ÍCONES ======
@@ -706,22 +852,23 @@
     link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
     externo: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
     velocidade: '<path d="m12 14 4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/>',
-    grade: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    grade: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
     lista: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
     desfazer: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+    citar: '<path d="M10 11H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4"/><path d="M20 11h-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4"/>',
     semRede: '<path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2-1.4M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 11 5M12 20h.01"/>'
   };
   const icone = (nome, classe = "ico") =>
     `<svg class="${classe}" viewBox="0 0 24 24" aria-hidden="true">${ICONES[nome]}</svg>`;
-  // Preenche os ícones escritos direto no HTML
+
   document.querySelectorAll("svg[data-icone]").forEach(s => {
     s.setAttribute("viewBox", "0 0 24 24");
     s.setAttribute("aria-hidden", "true");
     s.innerHTML = ICONES[s.dataset.icone] || "";
   });
 
-  // Cada categoria ganha sempre a mesma cor (matiz), a partir do nome
-  const PALETA = [174, 212, 262, 330, 18, 140, 290, 195, 352, 230];
+  // Matizes sóbrios para diferenciação discreta de domínios
+  const PALETA = [215, 355, 165, 28, 250, 195, 130, 330, 42, 275];
   function cor(nome) {
     let h = 0;
     for (const ch of nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase())
@@ -729,11 +876,10 @@
     return PALETA[h % PALETA.length];
   }
 
-  // ====== ARMAZENAMENTO (protegido: pode estar bloqueado no navegador) ======
+  // ====== ARMAZENAMENTO ======
   const guardar = (chave, valor) => { try { localStorage.setItem(chave, valor); } catch (e) {} };
   const recuperar = chave => { try { return localStorage.getItem(chave); } catch (e) { return null; } };
 
-  // Quem pede "reduzir movimento" não recebe vídeo tocando sozinho nem em repetição
   const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ====== TEMA (claro / escuro) ======
@@ -747,7 +893,6 @@
   function atualizarBotaoTema() {
     const escuro = temaAtual() === "dark";
     document.getElementById("tema").setAttribute("aria-pressed", escuro);
-    // O botão mostra a ação: no escuro, oferece voltar ao claro
     document.getElementById("rotulo-tema").textContent = escuro ? "Modo claro" : "Modo escuro";
     document.getElementById("icone-tema").innerHTML = escuro ? ICONE_SOL : ICONE_LUA;
   }
@@ -757,7 +902,6 @@
     guardar("acervo-tema", novo);
     atualizarBotaoTema();
   });
-  // Sem escolha salva, acompanha o sistema
   mqEscuro.addEventListener("change", atualizarBotaoTema);
   atualizarBotaoTema();
 
@@ -770,8 +914,6 @@
       b.setAttribute("aria-pressed", parseFloat(b.dataset.vel) === velocidade));
   }
 
-  // O YouTube aceita comandos por mensagem quando o embed tem enablejsapi=1.
-  // O player pode demorar a ficar pronto, então o comando é repetido algumas vezes.
   function velocidadeYouTube(iframe) {
     const enviar = msg => { try { iframe.contentWindow.postMessage(JSON.stringify(msg), "*"); } catch (e) {} };
     enviar({ event: "listening", id: 1, channel: "widget" });
@@ -794,8 +936,32 @@
   });
   marcarBotoesVelocidade();
 
+  // ====== CITAÇÃO ABNT ======
+  function formatarCitacaoABNT(item) {
+    const meses = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
+    const hoje = new Date();
+    const data = `${hoje.getDate()} ${meses[hoje.getMonth()]} ${hoje.getFullYear()}`;
+    const verbete = item.termo.toUpperCase();
+    const url = location.href;
+    return `${verbete}. In: ACERVO Libras: repositório terminológico. Disponível em: ${url}. Acesso em: ${data}.`;
+  }
+
+  let timerCitar;
+  elBtnCitar.addEventListener("click", async () => {
+    if (!itemAtual) return;
+    const texto = formatarCitacaoABNT(itemAtual);
+    try {
+      await navigator.clipboard.writeText(texto);
+      elRotuloCitar.textContent = "Citação copiada";
+    } catch {
+      window.prompt("Copie a referência ABNT:", texto);
+      return;
+    }
+    clearTimeout(timerCitar);
+    timerCitar = setTimeout(() => { elRotuloCitar.textContent = "Citar (ABNT)"; }, 2200);
+  });
+
   // ====== UTILIDADES ======
-  // Lê CSV respeitando aspas e vírgulas dentro do texto
   function lerCSV(texto) {
     const linhas = [];
     let linha = [], campo = "", aspas = false;
@@ -814,7 +980,6 @@
     return linhas;
   }
 
-  // Aceita youtube.com/watch?v=, youtu.be/, /shorts/ e /embed/
   function idYoutube(url) {
     const m = url.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);
     return m ? m[1] : null;
@@ -824,9 +989,7 @@
     const match = url.match(/[?&](?:t|start)=([^&#]+)/);
     if (!match) return null;
     const t = match[1];
-    // Se já for apenas segundos numéricos (ex: start=20)
     if (/^\d+$/.test(t)) return parseInt(t, 10);
-    // Converte formato composto (ex: 1h2m30s) para segundos absolutos
     let s = 0;
     t.replace(/(\d+)(h|m|s)/g, (_, val, un) => {
       s += parseInt(val, 10) * { h: 3600, m: 60, s: 1 }[un];
@@ -842,13 +1005,11 @@
   // ====== LISTA E FILTROS ======
   const passaCategoria = i => !categoriaAtiva || i.categorias.includes(categoriaAtiva);
 
-  // Termos que passam na busca e no filtro ativo
   function filtrar() {
     const f = normalizar(elBusca.value.trim());
     return itens.filter(i => passaCategoria(i) && normalizar(i.termo).includes(f));
   }
 
-  // Botões de categoria; os números respeitam a busca atual
   function desenharFiltros() {
     const f = normalizar(elBusca.value.trim());
     const base = itens.filter(i => normalizar(i.termo).includes(f));
@@ -871,11 +1032,11 @@
       b.append(rotulo);
       const s = document.createElement("span");
       s.className = "n";
-      s.textContent = n;
+      s.textContent = `(${n})`;
       b.append(s);
       return b;
     };
-    elFiltros.append(criar("Todas", "", base.length, 255, "grade"));
+    elFiltros.append(criar("Todos", "", base.length, 215, "grade"));
     for (const c of cats) elFiltros.append(criar(c, c, contagem.get(c), cor(c), "etiqueta"));
   }
 
@@ -886,18 +1047,18 @@
 
     desenharFiltros();
     elContagem.innerHTML = icone("lista", "ico mini") +
-      (visiveis.length === 1 ? "1 termo" : `${visiveis.length} termos`);
+      (visiveis.length === 1 ? "1 verbete" : `${visiveis.length} verbetes`);
     elLimpar.hidden = !(filtro || categoriaAtiva);
     elLimparBusca.hidden = !elBusca.value;
 
     if (!itens.length) {
-      elLista.innerHTML = `<p class="aviso">A planilha ainda não tem termos com vídeo ou equivalente.</p>`;
+      elLista.innerHTML = `<p class="aviso">A planilha ainda não contém verbetes com vídeo ou equivalente.</p>`;
       return;
     }
     if (!visiveis.length) {
-      let msg = "Nenhum termo encontrado";
+      let msg = "Nenhum verbete encontrado";
       if (filtro) msg += ` para “${esc(filtro)}”`;
-      if (categoriaAtiva) msg += ` na categoria ${esc(categoriaAtiva)}`;
+      if (categoriaAtiva) msg += ` no domínio ${esc(categoriaAtiva)}`;
       elLista.innerHTML = `<p class="aviso">${msg}.</p>`;
       return;
     }
@@ -906,7 +1067,7 @@
       const letra = (normalizar(item.termo)[0] || "#").toUpperCase();
       if (letra !== letraAtual) { html += `<div class="letra"><span>${esc(letra)}</span></div>`; letraAtual = letra; }
       const atual = location.hash.slice(1) === item.slug;
-      const extra = item.variacao > 1 ? ` <span class="var">(${item.variacao})</span>` : "";
+      const extra = item.variacao > 1 ? ` <span class="var">[${item.variacao}]</span>` : "";
       const pontos = item.categorias.slice(0, 4).map(c => `<i style="--h:${cor(c)}"></i>`).join("");
       html += `<button class="termo" data-slug="${item.slug}" aria-current="${atual}">` +
         `<span>${esc(item.termo)}${extra}</span>` +
@@ -924,8 +1085,6 @@
   }
 
   // ====== MÍDIA ======
-  // Monta um bloco de mídia para uma célula (coluna B ou C):
-  // link -> vídeo; texto -> equivalente
   function criarMidia(valor, titulo, numero, total) {
     const fig = document.createElement("figure");
     fig.className = "midia";
@@ -939,34 +1098,28 @@
     const externo = document.createElement("p");
     externo.className = "externo";
 
-    let rotulo, nomeIcone, matiz;
+    let rotulo, nomeIcone;
 
     if (!ehUrl(valor)) {
-      // Sem link: o texto da célula é o equivalente
-      rotulo = "Equivalente"; nomeIcone = "texto"; matiz = 262;
+      rotulo = "Equivalência textual"; nomeIcone = "texto";
       caixa.classList.add("equivalente");
       caixa.textContent = valor;
     } else {
-      rotulo = "Sinal em Libras"; nomeIcone = "video"; matiz = 174;
+      rotulo = "Registro em Libras"; nomeIcone = "video";
       const id = idYoutube(valor);
       const ehArquivo = /\.(mp4|webm|mov)(\?|$)/i.test(valor);
       if (id) {
         const auto = reduzMovimento ? 0 : 1;
-
-        // Objeto de configuração base isolado para permitir injeções dinâmicas
         const configParams = {
           autoplay: auto, mute: 1, loop: 0, playlist: id,
           controls: 1, disablekb: 1, fs: 0, rel: 0,
           iv_load_policy: 3, playsinline: 1, modestbranding: 1,
           enablejsapi: 1
         };
-
-        // Captura e injeta o tempo de início, se existir na URL
         const inicio = extrairInicio(valor);
         if (inicio) configParams.start = inicio;
 
         const params = new URLSearchParams(configParams);
-
         const iframe = document.createElement("iframe");
         iframe.src = `https://www.youtube.com/embed/${id}?${params}`;
         iframe.title = titulo + sufixo;
@@ -985,25 +1138,24 @@
         v.setAttribute("playsinline", "");
         caixa.appendChild(v);
       } else {
-        caixa.textContent = "Este link não pode ser exibido aqui. Use o link abaixo para abrir o vídeo.";
+        caixa.textContent = "Este link não pode ser incorporado. Utilize o endereço abaixo para acessar o vídeo original.";
       }
       const a = document.createElement("a");
       a.href = valor;
       a.target = "_blank";
       a.rel = "noopener";
-      a.textContent = id ? "Abrir no YouTube" : "Abrir vídeo original";
+      a.textContent = id ? "Abrir registro no YouTube" : "Abrir vídeo original";
       a.insertAdjacentHTML("beforeend", icone("externo", "ico mini"));
       externo.appendChild(a);
     }
 
-    h.innerHTML = `<span class="bolha" style="--h:${matiz}">${icone(nomeIcone)}</span>`;
+    h.innerHTML = icone(nomeIcone, "ico mini");
     h.append(rotulo + sufixo);
 
     fig.append(h, caixa, externo);
     return fig;
   }
 
-  // Fonte (coluna F): "Nome", "Nome | https://link" ou só "https://link"
   function preencherFonte(texto) {
     const p = document.getElementById("fonte");
     const bloco = document.getElementById("bloco-fonte");
@@ -1030,7 +1182,6 @@
     }
   }
 
-  // Usa textContent para o texto da planilha aparecer exatamente como foi digitado
   function preencher(campo, texto) {
     document.getElementById(campo).textContent = texto;
     document.getElementById("bloco-" + campo).hidden = !texto;
@@ -1039,11 +1190,13 @@
   function mostrar(slugTermo) {
     const item = itens.find(i => i.slug === slugTermo);
     if (!item) return;
+    itemAtual = item;
 
     document.getElementById("titulo").textContent =
       item.termo + (item.variacao > 1 ? ` (${item.variacao})` : "");
+    elBtnCitar.hidden = false;
+    elRotuloCitar.textContent = "Citar (ABNT)";
 
-    // Etiquetas (coluna G), acima do título; clicar filtra a lista por ela
     elEtiquetas.replaceChildren(...item.categorias.map(c => {
       const b = document.createElement("button");
       b.type = "button";
@@ -1052,11 +1205,10 @@
       b.innerHTML = icone("etiqueta", "ico mini");
       b.append(c);
       b.dataset.cat = c;
-      b.title = `Ver só a categoria ${c}`;
+      b.title = `Filtrar pelo domínio ${c}`;
       return b;
     }));
 
-    // Mídias: uma ou duas, conforme as colunas B e C estiverem preenchidas
     const valores = [item.midia1, item.midia2].filter(Boolean);
     elMidias.replaceChildren(
       ...valores.map((v, i) => criarMidia(v, item.termo, i + 1, valores.length))
@@ -1081,7 +1233,6 @@
     if (!b) return;
     const valor = b.dataset.cat;
     definirCategoria(valor);
-    // A lista de botões é redesenhada: devolve o foco ao botão clicado
     const novo = [...elFiltros.children].find(c => c.dataset.cat === valor);
     if (novo) novo.focus();
   });
@@ -1093,7 +1244,6 @@
     elBusca.value = "";
     definirCategoria("");
   });
-  // Botão × dentro do campo: limpa só a pesquisa e devolve o foco ao campo
   elLimparBusca.addEventListener("click", () => {
     elBusca.value = "";
     desenharLista();
@@ -1106,7 +1256,6 @@
   });
   window.addEventListener("hashchange", () => mostrar(location.hash.slice(1)));
 
-  // Teclado: "/" foca a busca; Esc limpa a busca; setas percorrem a lista e abrem o termo
   document.addEventListener("keydown", e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const alvo = e.target;
@@ -1147,8 +1296,6 @@
   });
 
   // ====== DADOS DA PLANILHA ======
-  // Descobre a coluna de cada campo pelo nome do cabeçalho da planilha.
-  // Se algum nome não for encontrado, usa a posição: A, B, C, D, E, F, G.
   function mapaColunas(cabecalho) {
     const h = cabecalho.map(c => normalizar(c).replace(/[^a-z0-9]+/g, " ").trim());
     const achar = (...partes) => h.findIndex(x => partes.every(p => x.includes(p)));
@@ -1166,36 +1313,33 @@
     return idx;
   }
 
-  // Ignora células vazias, só com traço e mensagens de erro coladas na planilha
   function limpar(valor) {
     const s = (valor || "").trim();
     return (/^\[erro\s*\d+/i.test(s) || s === "—") ? "" : s;
   }
 
-  // Separa "Saúde, Verbos" em ["Saúde", "Verbos"], sem repetir
   function listarCategorias(valor) {
     return [...new Set(valor.split(/[,;]/).map(s => s.trim()).filter(Boolean))];
   }
 
-  // Transforma o CSV em itens e redesenha a página
   function aplicar(texto) {
     const linhas = lerCSV(texto);
     const col = mapaColunas(linhas[0] || []);
     const pegar = (l, k) => limpar(l[col[k]]);
     itens = linhas
-      .slice(1) // pula o cabeçalho
+      .slice(1)
       .map(l => ({
-        termo:      pegar(l, "termo"),      // A: TERMO
-        midia1:     pegar(l, "midia1"),    // B: LINK-EQUIVALÊNCIA-1
-        midia2:     pegar(l, "midia2"),    // C: LINK-EQUIVALÊNCIA-2
-        definicao:  pegar(l, "definicao"), // D: DEFINIÇÃO
-        exemplo:    pegar(l, "exemplo"),   // E: EXEMPLO
-        fonte:      pegar(l, "fonte"),     // F: FONTE
-        categorias: listarCategorias(pegar(l, "categoria")) // G: CATEGORIA
+        termo:      pegar(l, "termo"),
+        midia1:     pegar(l, "midia1"),
+        midia2:     pegar(l, "midia2"),
+        definicao:  pegar(l, "definicao"),
+        exemplo:    pegar(l, "exemplo"),
+        fonte:      pegar(l, "fonte"),
+        categorias: listarCategorias(pegar(l, "categoria"))
       }))
       .filter(i => i.termo && (i.midia1 || i.midia2))
       .sort((a, b) => a.termo.localeCompare(b.termo, "pt-BR"));
-    // Termos repetidos ganham número: Gramática (2), Gramática (3)...
+
     const contagem = {};
     for (const item of itens) {
       const base = slug(item.termo);
@@ -1203,7 +1347,6 @@
       item.variacao = contagem[base];
       item.slug = item.variacao > 1 ? `${base}-${item.variacao}` : base;
     }
-    // Se a categoria escolhida deixou de existir na planilha, volta para "Todas"
     if (categoriaAtiva && !itens.some(i => i.categorias.includes(categoriaAtiva))) {
       categoriaAtiva = "";
     }
@@ -1211,7 +1354,7 @@
     if (location.hash) mostrar(location.hash.slice(1));
   }
 
-  // Cópia salva no navegador: abre na hora e funciona sem acesso à planilha
+  // ====== CACHE E CARREGAMENTO ======
   const CHAVE_CACHE = "acervo-csv";
   function lerCache() {
     try {
@@ -1227,7 +1370,6 @@
     try { aplicar(cache.texto); textoMostrado = cache.texto; } catch (e) { console.error(e); }
   }
 
-  // O parâmetro extra evita receber uma cópia antiga guardada pelo navegador
   const urlSemCache = URL_CSV + (URL_CSV.includes("?") ? "&" : "?") + "_=" + Date.now();
 
   fetch(urlSemCache, { cache: "no-store" })
@@ -1243,10 +1385,10 @@
       if (textoMostrado !== null) {
         const quando = new Date(cache.t).toLocaleDateString("pt-BR");
         elStatus.innerHTML = icone("semRede") +
-          `<span>Sem conexão com a planilha. Mostrando a cópia salva em ${esc(quando)}; os vídeos precisam de internet.</span>`;
+          `<span>Sem conexão com a planilha. Exibindo cópia em cache de ${esc(quando)}; os vídeos exigem acesso à internet.</span>`;
         elStatus.hidden = false;
       } else {
-        elLista.innerHTML = `<p class="aviso">Não foi possível ler a planilha.<br><small>Detalhe: ${esc(err.message)}</small></p>`;
+        elLista.innerHTML = `<p class="aviso">Não foi possível carregar a planilha.<br><small>Detalhe: ${esc(err.message)}</small></p>`;
       }
     });
 </script>
